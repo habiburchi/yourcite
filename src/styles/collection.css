@@ -1,0 +1,197 @@
+/* ---------- New collection ---------- */
+.collection {
+  background: var(--mint);
+}
+
+.collection-body {
+  display: grid;
+  max-width: 1240px;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 3rem;
+  margin: 0 auto;
+}
+
+.filters {
+  align-self: center;
+}
+
+.filters h3 {
+  margin: 1.1rem 0 0.55rem;
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: 0.85rem;
+}
+
+.filters h3:first-child {
+  margin-top: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+}
+
+.chips button {
+  border: 1px solid var(--berry);
+  border-radius: 999px;
+  padding: 0.1rem 0.9rem;
+  color: var(--berry);
+  font-size: 0.65rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.chips button:hover:not(:disabled),
+.chips button.on {
+  background: var(--berry);
+  color: white;
+}
+.chips button:disabled {
+  cursor: default;
+}
+
+.chips button:disabled:not(.on) {
+  opacity: 0.4;
+}
+
+.card-row {
+  display: grid;
+  grid-auto-columns: calc((100% - 2 * 2.5rem) / 3);
+  grid-auto-flow: column;
+  gap: 2.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 0 1.5rem;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.card-row::-webkit-scrollbar {
+  display: none;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 3rem 0;
+  color: var(--periwinkle);
+}
+
+.scroll-track {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  margin: 3.5rem 0 0;
+  background: #d9d9d9;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.scroll-track:active {
+  cursor: grabbing;
+}
+
+.scroll-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--berry);
+  transition: margin 0.1s linear;
+}
+/* ---- filter masuk dari kiri, satu per satu ---- */
+.collection .filter-group {
+  opacity: 0;
+  transform: translateX(-90px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.collection .filter-group + .filter-group {
+  margin-top: 1.6rem;
+}
+
+.collection.seen .filter-group {
+  opacity: 1;
+  transform: none;
+}
+
+.collection.seen .filter-group:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.collection.seen .filter-group:nth-child(2) {
+  transition-delay: 0.5s;
+}
+
+.collection.seen .filter-group:nth-child(3) {
+  transition-delay: 0.9s;
+}
+/* ---- NEW Collection: versi lebih besar ---- */
+.collection .section-heading,
+.collection .collection-body {
+  max-width: 1480px;
+}
+
+.collection .section-heading h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+}
+
+.collection .section-heading .shop-button {
+  padding: 0.45rem 3rem;
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+}
+
+.collection .collection-body {
+  grid-template-columns: clamp(250px, 22vw, 350px) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+/* filter */
+.collection .filters h3 {
+  margin: 1.6rem 0 0.8rem;
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
+}
+
+.collection .filters h3:first-child {
+  margin-top: 0;
+}
+
+.collection .chips {
+  gap: 0.6rem 0.7rem;
+}
+
+.collection .chips button {
+  padding: 0.2rem 1.2rem;
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+}
+
+/* teks di dalam kartu */
+.collection .variant {
+  font-size: clamp(0.65rem, 0.85vw, 0.8rem);
+}
+
+.collection .product-title h3 {
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+}
+
+.collection .product-title strong {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+}
+
+.collection .product-description {
+  height: 1.4rem;
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+}
+
+.collection .add-button {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+}
+
+.collection .product-info {
+  padding-top: 1.1rem;
+  padding-bottom: 1rem;
+}

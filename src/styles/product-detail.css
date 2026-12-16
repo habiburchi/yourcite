@@ -1,0 +1,166 @@
+/* ---------- Product detail page ---------- */
+.product-card.clickable {
+  cursor: pointer;
+}
+.review-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.2;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.review-name {
+  margin-top: 0.9rem;
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: 1.15rem;
+}
+
+.review-comment {
+  margin-top: 0.3rem;
+  font-family: "League Spartan:Light", sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.detail {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--mint);
+  padding: 4rem clamp(1.5rem, 7vw, 8rem) 3rem;
+  animation: detail-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.detail-doodle {
+  position: absolute;
+  z-index: 0;
+  width: clamp(200px, 26vw, 380px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.detail-doodle.left {
+  top: 12%;
+  left: -8vw;
+  transform: rotate(20.47deg) scaleX(-1);
+}
+
+.detail-doodle.right {
+  top: 28%;
+  right: -9vw;
+  transform: rotate(-20.47deg);
+}
+
+.detail-card,
+.detail-title,
+.detail-sub,
+.detail-body,
+.detail-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.detail-card {
+  width: min(384px, 100%);
+}
+
+.detail-title {
+  margin-top: 1.8rem;
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: 1.5rem;
+}
+
+.detail-sub {
+  margin-top: 0.4rem;
+  font-family: "League Spartan:Medium", sans-serif;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.detail-body {
+  display: grid;
+  width: 100%;
+  max-width: 1100px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.detail-filters h3 {
+  margin: 1.2rem 0 0.6rem;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.detail-filters h3:first-child {
+  margin-top: 0;
+}
+
+.detail-review {
+  width: min(100%, 420px);
+}
+
+.stars {
+  margin-top: 0.4rem;
+  color: #ffd600;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.detail-actions {
+  display: grid;
+  width: 100%;
+  max-width: 1100px;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 5rem;
+}
+
+.back-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--periwinkle);
+  color: white;
+}
+
+.back-button svg {
+  width: 11px;
+  height: 18px;
+}
+
+.back-button:hover {
+  transform: translateX(-3px);
+}
+
+.action-button {
+  display: grid;
+  height: 46px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--berry);
+  color: white;
+  font-family: "League Spartan:Medium", sans-serif;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.action-button:hover {
+  background: var(--periwinkle);
+  transform: translateY(-2px);
+}

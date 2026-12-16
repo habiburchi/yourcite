@@ -1,0 +1,62 @@
+@font-face {
+  font-family: "Bauhaus Lace Rnd Display";
+  src: url("/fonts/BauhausLaceRndDisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "League Spartan:Bold";
+  src: url("/fonts/League-Spartan.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "League Spartan:Light";
+  src: url("/fonts/League-Spartan.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "League Spartan:Medium";
+  src: url("/fonts/League-Spartan.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "League Spartan:Regular";
+  src: url("/fonts/League-Spartan.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Poppins:Bold";
+  src: url("/fonts/Poppins-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Poppins:Regular";
+  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "League Spartan SemiBold";
+  src: url("/fonts/league-spartan-latin-600-normal.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Flece Display";
+  src: url("/fonts/FleceDisplay.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

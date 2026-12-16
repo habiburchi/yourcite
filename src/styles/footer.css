@@ -1,0 +1,59 @@
+/* ---------- Footer ---------- */
+footer {
+  display: grid;
+  min-height: 360px;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: clamp(2rem, 8vw, 8rem);
+  background: var(--berry);
+  padding: 3rem clamp(2rem, 4vw, 4rem);
+  color: white;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--mint);
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+.footer-brand img {
+  width: min(195px, 30vw);
+}
+
+.contact {
+  display: grid;
+  gap: 1.1rem;
+  font-size: 1rem;
+}
+
+.contact h2 {
+  margin-bottom: 0.2rem;
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.contact a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact a:hover {
+  transform: translateX(5px);
+  color: var(--pink);
+}
+
+.contact img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.qr {
+  width: clamp(130px, 13vw, 185px);
+  background: white;
+}

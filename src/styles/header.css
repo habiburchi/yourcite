@@ -1,0 +1,111 @@
+/* ---------- Header ---------- */
+.site-header {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(190px, 1fr) auto auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem clamp(1.5rem, 4.4vw, 4rem);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35rem;
+  color: var(--periwinkle);
+  font-family: "Bauhaus Lace Rnd Display", var(--display);
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+}
+
+.brand img {
+  width: 125px;
+  height: 92px;
+  object-fit: contain;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.3rem, 1.1vw, 0.9rem);
+}
+
+.site-header nav button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  color: var(--berry);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+.site-header nav button:hover,
+.site-header nav button:focus-visible {
+  border-color: var(--berry);
+  background: white;
+  box-shadow: 0 3px 8px rgb(132 0 70 / 18%);
+}
+
+.brand:hover {
+  transform: translateY(-2px);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 1.3rem;
+}
+
+.search input {
+  width: clamp(130px, 15.4vw, 215px);
+  height: 36px;
+  border-radius: 999px;
+  background: var(--periwinkle);
+  padding: 0 1.4rem;
+  color: white;
+  font-family: "League Spartan:Light", sans-serif;
+  font-size: 1.25rem;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cart {
+  position: relative;
+}
+
+.cart img {
+  width: 34px;
+  height: 34px;
+}
+
+.cart span {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--berry);
+  color: white;
+  font-size: 0.7rem;
+}
+
+.menu-toggle {
+  display: none;
+}
+

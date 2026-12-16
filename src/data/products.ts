@@ -1,0 +1,146 @@
+import type { Product } from "../types";
+import { sizeFilters } from "./filters";
+
+export const products: Product[] = [
+  {
+    name: "Custom Nails",
+    shape: "Made for you",
+    finish: "",
+    price: "Rp. 40.000 - 250.000",
+    description: "Custom your own design",
+    custom: true,
+  },
+  {
+    name: "Enchanted Forest Nails",
+    shape: "Ballerina",
+    finish: "Glossy",
+    variants: ["Full Art"],
+    sizes: ["Short"],
+    price: "Rp. 125.000",
+    description: "A dreamy forest greens and whimsical purple details.",
+    image: "1c8b43c3b755df49.png",
+  },
+  {
+    name: "Ceramic Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Hard Art"],
+    sizes: ["Long"],
+    price: "Rp. 160.000",
+    description: "Artsy patterns inspired by timeless ceramic designs.",
+    image: "91f80302bca80cb8.png",
+  },
+
+  {
+    name: "Dollie Pink Nails",
+    shape: "Ballerina",
+    finish: "Glossy",
+    variants: ["Hard Art"],
+    sizes: ["Short"],
+    price: "Rp. 160.000",
+    description: "Soft-toned characters with a touch of nostalgic charm.",
+    image: "959ae0ae9938b176.png",
+  },
+  {
+    name: "Apple Candy Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Full Character Art"],
+    sizes: ["Medium"],
+    price: "Rp. 250.000",
+    description: "Colorful little doodles made for your whimsical side.",
+    image: "7ab367f07bdcc652.png",
+  },
+  {
+    name: "Bubly Purple Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Hard Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 160.000",
+    description: "Playful purple shades with little details that pop.",
+    image: "bf94ef99937cc290.png",
+  },
+  {
+    name: "Sylvanian Cake Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Medium Art"],
+    sizes: ["Short"],
+    price: "Rp. 125.000",
+    description: "Sweet little characters and playful details.",
+    image: "c57db92a6c6d23fa.png",
+  },
+  {
+    name: "Haikyu Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Full Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 180.000",
+    description: "A playful set for anime lovers.",
+    image: "89be6667e116bfbb.png",
+  },
+  {
+    name: "Ethereal Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Hard Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 160.000",
+    description: "A little mystery, a lot of beauty in your nails.",
+    image: "f6c33b6b9dd2f2ab.png",
+  },
+  {
+    name: "christmast nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Full Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 180.000",
+    description: "Let your nails sparkle like Christmas magic.",
+    image: "8b3a29fe5e1555eb.png",
+  },
+  {
+    name: "colorfull bear",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Medium Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 125.000",
+    description: "Sweet little characters and playful details.",
+    image: "8a571c08a6808be9.png",
+  },
+  {
+    name: "Garden Fairy Nails",
+    shape: "Almond",
+    finish: "Glossy",
+    variants: ["Hard Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 160.000",
+    description: "A Beauty flower set for fairy deramy lovers.",
+    image: "f8e289f92d81a739.png",
+  },
+  {
+    name: "Demon Slayer nails",
+    shape: "Ballerina",
+    finish: "Glossy",
+    variants: ["Medium Art"],
+    sizes: [...sizeFilters],
+    price: "Rp. 125.000",
+    description: "A playful set for anime lovers.",
+    image: "fe2957305effae4b.png",
+  },
+];
+
+const byName = (name: string) => products.find((p) => p.name === name);
+const pick = (names: string[]) =>
+  names.map(byName).filter((p): p is Product => Boolean(p));
+
+export const heroSlides = pick([
+  "Enchanted Forest Nails",
+  "Ceramic Nails",
+  "Dollie Pink Nails",
+]);
+
+export const newCollection = products.filter((p) => !p.custom);

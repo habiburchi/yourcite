@@ -1,0 +1,43 @@
+/* ---------- Products ---------- */
+.products {
+  background: linear-gradient(180deg, white, var(--mint));
+}
+
+.results-label {
+  max-width: 1240px;
+  margin: -1.5rem auto 2rem;
+  color: var(--periwinkle);
+}
+
+.products-scroll {
+  max-width: 1240px;
+  max-height: clamp(430px, 36vw, 500px);
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: 0.5rem 3rem 0.5rem 0.5rem;
+  scroll-snap-type: y proximity;
+  scrollbar-color: var(--berry) #d9d9d9;
+  scrollbar-width: auto;
+}
+
+.products-scroll::-webkit-scrollbar {
+  width: 17px;
+}
+
+.products-scroll::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: #d9d9d9;
+}
+
+.products-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--berry);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  padding-bottom: 0.5rem;
+}
+

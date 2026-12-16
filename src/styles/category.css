@@ -1,0 +1,48 @@
+/* ---------- Category ---------- */
+.category {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--mint);
+  padding: 7.5rem clamp(1.5rem, 5.4vw, 5rem) 3rem;
+}
+
+.category-title {
+  margin-bottom: 2rem;
+  font-family: Arial, "League Spartan:Bold", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pills {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(654px, 100%);
+  grid-auto-flow: column;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  gap: 1rem 1.9rem;
+}
+
+.pills button {
+  border-radius: 999px;
+  background: var(--berry);
+  padding: 0.1rem 1rem;
+  color: var(--mint);
+  font-family: var(--display);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.pills button:hover {
+  transform: scale(1.05);
+  background: var(--periwinkle);
+}
+
+.girl-category {
+  right: 0;
+  bottom: -5rem;
+  width: clamp(300px, 36vw, 520px);
+}
+

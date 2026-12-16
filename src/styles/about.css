@@ -1,0 +1,101 @@
+/* ---------- About ---------- */
+.about {
+  position: relative;
+  display: flex;
+  min-height: clamp(620px, 60vw, 860px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, white, var(--mint));
+  padding: 3rem clamp(1.5rem, 7vw, 6.5rem);
+}
+
+.about .section-kicker {
+  position: absolute;
+  top: 3.2rem;
+  left: clamp(1.5rem, 7vw, 6.25rem);
+}
+
+.about-text {
+  position: relative;
+  z-index: 2;
+  width: min(705px, 100%);
+}
+
+.about h2 {
+  margin: 0 0 1.2rem 60%;
+  color: var(--periwinkle);
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: clamp(1.9rem, 2.78vw, 2.5rem);
+}
+
+.about-text p {
+  color: #35439c;
+  font-family: "Poppins:Regular", sans-serif;
+  font-size: clamp(0.95rem, 1.67vw, 1.5rem);
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.about-text strong {
+  font-family: "Poppins:Bold", sans-serif;
+}
+
+.display-word {
+  font-family: var(--display);
+  font-size: 1.5em;
+}
+
+.doodle {
+  position: absolute;
+  z-index: 1;
+  width: clamp(230px, 31vw, 450px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.doodle.left {
+  top: 12%;
+  left: -10.5vw;
+  transform: rotate(20.47deg) scaleX(-1);
+}
+
+.doodle.right {
+  top: 36%;
+  right: -10vw;
+  transform: rotate(-20.47deg);
+}
+
+/* ---- About: animasi saat di-scroll ---- */
+.about-text p {
+  opacity: 0;
+  transform: translateY(70px);
+  transition:
+    opacity 0.9s ease 0.2s,
+    transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+
+.doodle {
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    translate 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.doodle.left {
+  translate: -35vw 0;
+}
+
+.doodle.right {
+  translate: 35vw 0;
+}
+
+.about.seen .about-text p {
+  opacity: 1;
+  transform: none;
+}
+
+.about.seen .doodle {
+  opacity: 0.55;
+  translate: 0 0;
+}

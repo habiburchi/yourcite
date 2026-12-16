@@ -1,0 +1,278 @@
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .site-header nav {
+    position: absolute;
+    top: 100%;
+    right: 1.5rem;
+    display: none;
+    width: min(280px, calc(100vw - 3rem));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 1rem;
+    background: var(--berry);
+    padding: 0.8rem;
+    box-shadow: 0 15px 35px rgb(0 0 0 / 18%);
+  }
+
+  .site-header nav.nav-open {
+    display: flex;
+  }
+
+  .site-header nav button {
+    padding: 0.8rem 1rem;
+    color: white;
+    text-align: left;
+  }
+
+  .site-header nav button:hover,
+  .site-header nav button:focus-visible {
+    border-color: transparent;
+    background: rgb(255 255 255 / 16%);
+    box-shadow: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    justify-self: end;
+    place-content: center;
+    gap: 5px;
+    border-radius: 50%;
+    background: var(--berry);
+  }
+
+  .menu-toggle i {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: white;
+  }
+
+  .header-tools {
+    position: absolute;
+    top: 7.3rem;
+    right: 1.5rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    align-items: center;
+    padding-bottom: 3rem;
+  }
+
+  .hero-art {
+    order: -1;
+    padding-bottom: 0;
+  }
+
+  .carousel {
+    max-width: 520px;
+  }
+  .collection .collection-body {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .collection-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .filters {
+    align-self: stretch;
+  }
+
+  .card-row {
+    grid-auto-columns: calc((100% - 2rem) / 2);
+    gap: 2rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-content {
+    grid-template-columns: 1fr 1.4fr;
+    padding-bottom: 3rem;
+  }
+
+  .girl-top {
+    opacity: 0.35;
+  }
+
+  .sizing-panel {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-left: clamp(1.5rem, 5vw, 3rem);
+  }
+
+  .girl-clip {
+    display: none;
+  }
+
+  footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .detail {
+    padding-top: 3rem;
+  }
+
+  .detail-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .detail-actions {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .detail-actions .action-button:last-child {
+    grid-column: 1 / -1;
+  }
+  .site-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .brand img {
+    width: 65px;
+    height: 52px;
+  }
+
+  .brand {
+    font-size: 1.2rem;
+  }
+
+  .header-tools {
+    top: 5.5rem;
+  }
+
+  .search input {
+    width: 135px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 10rem;
+  }
+
+  .carousel {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .about {
+    min-height: 0;
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+
+  .about h2 {
+    margin-left: 0;
+  }
+
+  .about-text p {
+    text-align: left;
+  }
+
+  .doodle {
+    opacity: 0.3;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .section-heading h2 {
+    font-size: 1.25rem;
+  }
+
+  .section-heading .shop-button {
+    padding-inline: 1.2rem;
+    font-size: 1.1rem;
+  }
+  .collection .collection-body {
+    grid-template-columns: 1fr;
+  }
+  .card-row {
+    grid-auto-columns: 80%;
+    gap: 1.25rem;
+  }
+
+  .scroll-track {
+    margin-top: 1.5rem;
+  }
+
+  .order-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .girl-top {
+    display: none;
+  }
+
+  .sizing-panel {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem;
+  }
+
+  .products-scroll {
+    max-height: 560px;
+    padding-right: 1.2rem;
+  }
+
+  .products-scroll::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .category {
+    padding-top: 4rem;
+    padding-bottom: 14rem;
+  }
+
+  .pills {
+    grid-template-rows: repeat(6, auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1rem;
+  }
+
+  .pills button {
+    font-size: 0.85rem;
+  }
+
+  .girl-category {
+    bottom: -4rem;
+    width: 260px;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    justify-content: center;
+  }
+
+  .qr {
+    justify-self: center;
+  }
+}
