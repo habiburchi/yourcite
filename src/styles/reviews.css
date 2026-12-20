@@ -1,0 +1,268 @@
+/* ---------- Customer Reviews ---------- */
+.crev {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    white 0%,
+    var(--mint) 30%,
+    var(--mint) 70%,
+    white 100%
+  );
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 7vw, 6.5rem)
+    clamp(3rem, 6vw, 5rem);
+}
+
+/* logo: pretty / Hands Say */
+.crev-logo {
+  position: relative;
+  width: 7.2em;
+  height: 2.6em;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.6rem, 3vw, 2.6rem); /* <- besar-kecil seluruh logo */
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* "pretty" - kiri atas */
+.crev-logo-pretty {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--berry);
+  font-family: var(--display);
+  font-size: 1.12em;
+  line-height: 1;
+}
+
+/* "Hands Say" - di bawah, geser ke kanan */
+.crev-logo-say {
+  position: absolute;
+  top: 1em;
+  left: 2.45em;
+  color: var(--periwinkle);
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: 1.06em;
+  white-space: nowrap;
+}
+
+/* bintang - di atas huruf "y" pada "Say" */
+.crev-logo-star {
+  position: absolute;
+  top: 0.25em;
+  left: 6.45em;
+  width: 0.88em;
+  fill: #ffd400;
+  transform: rotate(14deg);
+}
+
+/* kuku - kiri bawah, di bawah "pretty" */
+.crev-logo-nail {
+  position: absolute;
+  top: 1.5em;
+  left: 1.3em;
+  width: 0.9em;
+  height: auto;
+  transform: rotate(0deg);
+}
+
+/* panah | kartu | panah */
+.crev-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 9vw, 9rem);
+  margin-top: clamp(1rem, 2vw, 2rem);
+}
+
+.crev-stage {
+  --card-w: clamp(250px, 23vw, 380px);
+  width: var(--card-w);
+  touch-action: pan-y;
+}
+
+.crev-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: calc(var(--card-w) * 1.6);
+  padding: 7% 7% 9%;
+  border-radius: 2.6rem;
+  background: white;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 14%);
+  text-align: center;
+  animation: crev-in-r 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.crev-card.from-l {
+  animation-name: crev-in-l;
+}
+
+@keyframes crev-in-r {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes crev-in-l {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+.crev-photo {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 15 / 16;
+  border-radius: 2.2rem;
+  object-fit: cover;
+}
+
+.crev-name {
+  margin-top: 0.8rem;
+  padding: 0.05rem 1.6rem 0.15rem;
+  border-radius: 999px;
+  background: var(--berry);
+  color: white;
+  font-family: "League Spartan:Regular", sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  line-height: 1.3;
+}
+
+.crev-text {
+  margin-top: 0.6rem;
+  color: #111;
+  font-family: "League Spartan:Regular", sans-serif;
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  line-height: 1.35;
+}
+
+.crev-stars {
+  display: flex;
+  gap: 0.2rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.crev-stars span {
+  display: block;
+  width: clamp(1.2rem, 1.7vw, 1.7rem);
+  fill: #d9d9d9;
+}
+
+.crev-stars span.on {
+  fill: #ffd400;
+}
+
+.crev-arrow {
+  display: grid;
+  flex: none;
+  width: clamp(2.4rem, 4vw, 3.4rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9d9d9;
+  color: var(--berry);
+}
+
+.crev-arrow svg {
+  width: 0.6rem;
+  height: auto;
+}
+
+.crev-arrow:hover {
+  background: var(--berry);
+  color: white;
+}
+
+.crev-dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.crev-dots button {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #d9d9d9;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.crev-dots button.on {
+  width: 2.2rem;
+  background: var(--berry);
+}
+
+/* karakter di kiri bawah, terpotong di dasar section */
+.crev-chara {
+  position: absolute;
+  bottom: -9%;
+  left: clamp(1rem, 9vw, 9rem);
+  z-index: 1;
+  width: clamp(150px, 19vw, 300px);
+  pointer-events: none;
+}
+
+/* animasi masuk */
+.crev-logo,
+.crev-wrap,
+.crev-dots {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.crev-wrap {
+  transition-delay: 0.15s;
+}
+
+.crev-dots {
+  transition-delay: 0.3s;
+}
+
+.crev.seen .crev-logo,
+.crev.seen .crev-wrap,
+.crev.seen .crev-dots {
+  opacity: 1;
+  transform: none;
+}
+
+/* HP */
+@media (max-width: 768px) {
+  .crev {
+    padding-inline: 1rem;
+  }
+
+  .crev-wrap {
+    gap: 0.6rem;
+  }
+
+  .crev-stage {
+    --card-w: min(64vw, 300px);
+  }
+
+  .crev-arrow {
+    width: 2rem;
+  }
+
+  .crev-chara {
+    left: -2rem;
+    bottom: -4%;
+    width: 36vw;
+    opacity: 0.9;
+  }
+}

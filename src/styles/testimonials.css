@@ -1,0 +1,228 @@
+/* ---------- Testimonials (carousel bertumpuk) ---------- */
+.testimonials {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--mint), white);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* logo teks: Nails ★ / kuku Diary */
+.testi-logo {
+  display: grid;
+  width: fit-content;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.logo-line1 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.15em;
+}
+
+.logo-nails {
+  color: var(--berry);
+  font-family: var(--display);
+  font-size: 1.35em;
+}
+
+.logo-star {
+  width: 0.55em;
+  margin-top: 0.15em;
+  fill: #f9c80e;
+}
+
+.logo-line2 {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.2em;
+  margin-top: -0.2em;
+}
+
+.logo-nail {
+  display: block;
+  width: 0.9em;
+  height: auto;
+}
+
+.logo-diary {
+  color: var(--periwinkle);
+  font-family: "League Spartan:Bold", sans-serif;
+  font-size: 1.05em;
+}
+
+/* panah | panggung video | panah */
+.testi-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+}
+
+/* panggung: semua video bertumpuk di tengah */
+.testi-track {
+  --card-w: clamp(200px, 22vw, 290px);
+  position: relative;
+  flex: none;
+  width: calc(var(--card-w) * 2.4);
+  height: calc(var(--card-w) * 16 / 9);
+  touch-action: pan-y;
+}
+
+.testi-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card-w);
+  margin-left: calc(var(--card-w) / -2);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.7s ease;
+}
+
+/* tengah */
+.testi-slide[data-pos="0"] {
+  z-index: 3;
+}
+
+/* kiri dan kanan: lebih kecil, pudar, agak miring */
+.testi-slide[data-pos="-1"] {
+  z-index: 2;
+  opacity: 0.45;
+  cursor: pointer;
+  transform: translate(-55%, 3%) scale(0.86) rotate(-3deg);
+}
+
+.testi-slide[data-pos="1"] {
+  z-index: 2;
+  opacity: 0.45;
+  cursor: pointer;
+  transform: translate(55%, 3%) scale(0.86) rotate(3deg);
+}
+
+/* sisanya disembunyikan di belakang */
+.testi-slide[data-pos="far"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.7);
+}
+
+/* kartu video */
+.testi-card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: linear-gradient(160deg, var(--pink), var(--berry));
+  box-shadow: 0 10px 24px rgb(132 0 70 / 22%);
+}
+
+.testi-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.testi-play {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  display: grid;
+  width: 3.2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+  color: var(--berry);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+  transform: translateX(-50%);
+}
+
+.testi-play svg {
+  width: 42%;
+  fill: currentColor;
+}
+
+.testi-card:hover .testi-play,
+.testi-play:focus-visible {
+  background: var(--berry);
+  color: white;
+  transform: translateX(-50%) scale(1.08);
+}
+
+/* panah abu-abu bulat */
+.testi-arrow {
+  display: grid;
+  flex: none;
+  width: 2.4rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9d9d9;
+  color: var(--berry);
+}
+
+.testi-arrow svg {
+  width: 0.55rem;
+  height: auto;
+}
+
+.testi-arrow:hover {
+  background: var(--berry);
+  color: white;
+}
+
+/* dots */
+.testi-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.testi-dots button {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #d9d9d9;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.testi-dots button.on {
+  width: 1.7rem;
+  background: var(--berry);
+}
+
+/* animasi masuk */
+.testi-logo,
+.testi-wrap,
+.testi-dots {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.testi-wrap {
+  transition-delay: 0.15s;
+}
+
+.testi-dots {
+  transition-delay: 0.3s;
+}
+
+.testimonials.seen .testi-logo,
+.testimonials.seen .testi-wrap,
+.testimonials.seen .testi-dots {
+  opacity: 1;
+  transform: none;
+}

@@ -5,6 +5,8 @@ const NAV_ITEMS = [
   ["new", "NEW"],
   ["about", "ABOUT US"],
   ["products", "PRODUCT"],
+  ["guide", "GUIDE"],
+  ["custom", "CUSTOM"],
   ["contact", "CONTACT"],
 ];
 
@@ -15,6 +17,8 @@ type Props = {
   onToggleMenu: () => void;
   onNavigate: (id: string) => void;
   onQueryChange: (value: string) => void;
+  onOpenGuide: () => void;
+  onOpenCustomizer: () => void;
 };
 
 export function Header({
@@ -24,6 +28,8 @@ export function Header({
   onToggleMenu,
   onNavigate,
   onQueryChange,
+  onOpenGuide,
+  onOpenCustomizer,
 }: Props) {
   return (
     <header className="site-header">
@@ -45,12 +51,17 @@ export function Header({
         <i />
         <i />
       </button>
-      <nav
-        className={menuOpen ? "nav-open" : ""}
-        aria-label="Main navigation"
-      >
+      <nav className={menuOpen ? "nav-open" : ""} aria-label="Main navigation">
         {NAV_ITEMS.map(([id, label]) => (
-          <button key={id} onClick={() => onNavigate(id)}>
+          <button
+            key={id}
+            onClick={() => {
+              if (id === "guide") onOpenGuide();
+              else if (id === "custom") onOpenCustomizer();
+              else onNavigate(id);
+            }}
+            aria-haspopup={id === "guide" || id === "custom" ? "dialog" : undefined}
+          >
             {label}
           </button>
         ))}

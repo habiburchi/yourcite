@@ -9,14 +9,20 @@ import { HowTo } from "./components/HowTo";
 import { PhotoCatalog } from "./components/PhotoCatalog";
 import { ProductDetail } from "./components/ProductDetail";
 import { Products } from "./components/Products";
+import { Testimonials } from "./components/Testimonials";
+import { Reviews } from "./components/Reviews";
 import type { Product } from "./types";
 import { scrollToSection } from "./utils";
-
+import { NailShapes } from "./components/NailShapes";
+import { GuideModal } from "./components/GuideModal";
+import { CustomizerModal } from "./components/CustomizerModal";
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [customOpen, setCustomOpen] = useState(false);
   const scrollBack = useRef(0);
 
   const addToCart = () => setCartCount((count) => count + 1);
@@ -55,6 +61,14 @@ function App() {
           onToggleMenu={() => setMenuOpen((open) => !open)}
           onNavigate={navigate}
           onQueryChange={setQuery}
+          onOpenGuide={() => {
+            setMenuOpen(false);
+            setGuideOpen(true);
+          }}
+          onOpenCustomizer={() => {
+            setMenuOpen(false);
+            setCustomOpen(true);
+          }}
         />
         <Hero onAdd={addToCart} onOpen={openProduct} onNavigate={navigate} />
         <About />
@@ -64,11 +78,16 @@ function App() {
           onNavigate={navigate}
         />
         <HowTo />
+        <NailShapes />
         <Products query={query} onAdd={addToCart} onOpen={openProduct} />
+        <Testimonials />
+        <Reviews />
         <PhotoCatalog />
         <Category />
         <Footer />
       </main>
+      {guideOpen && <GuideModal onClose={() => setGuideOpen(false)} />}
+      {customOpen && <CustomizerModal onClose={() => setCustomOpen(false)} />}
     </>
   );
 }

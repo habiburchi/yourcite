@@ -48,6 +48,11 @@ export function Hero({ onAdd, onOpen, onNavigate }: Props) {
           Lihat Produk
         </button>
       </div>
+      <img
+        className="hero-character"
+        src="/assets/chara.png"
+        alt="Karakter YourCite"
+      />
       {slides.length > 0 && (
         <div className="hero-art reveal">
           <div className="carousel">
