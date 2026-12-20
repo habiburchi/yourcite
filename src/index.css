@@ -13,10 +13,15 @@
 @import "./styles/product-card.css";
 @import "./styles/how-to.css";
 @import "./styles/products.css";
+@import "./styles/testimonials.css";
+@import "./styles/reviews.css";
 @import "./styles/catalog.css";
 @import "./styles/category.css";
 @import "./styles/footer.css";
 @import "./styles/product-detail.css";
+@import "./styles/guide-popup.css";
+@import "./styles/nail-shapes.css";
+@import "./styles/customizer.css";
 
 /* Harus paling akhir supaya media query menimpa gaya dasar */
 @import "./styles/responsive.css";
