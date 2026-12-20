@@ -138,6 +138,7 @@ const pick = (names: string[]) =>
   names.map(byName).filter((p): p is Product => Boolean(p));
 
 export const heroSlides = pick([
+  "Custom Nails",
   "Enchanted Forest Nails",
   "Ceramic Nails",
   "Dollie Pink Nails",

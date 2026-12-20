@@ -1,0 +1,84 @@
+/* ---------- Nail Shapes ---------- */
+.nail-shapes {
+  --shape-gap: clamp(1.5rem, 4vw, 4rem); /* jarak antar bentuk */
+  background: linear-gradient(
+    180deg,
+    white 0%,
+    var(--mint) 30%,
+    var(--mint) 70%,
+    white 100%
+  );
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.shapes-title {
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.shapes-nail {
+  color: var(--periwinkle);
+  font-family: "League Spartan:Bold", sans-serif;
+}
+
+.shapes-word {
+  color: var(--berry);
+  font-family: var(--display);
+}
+
+.shapes-row {
+  display: flex;
+  max-width: 1080px; /* makin kecil = gambar makin kecil */
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5rem var(--shape-gap);
+  margin: 0 auto;
+}
+
+.shape-item {
+  flex: 0 0 calc((100% - 4 * var(--shape-gap)) / 5);
+  max-width: 240px;
+  margin: 0;
+}
+
+.shape-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* animasi masuk: judul turun, bentuk naik satu per satu */
+.shapes-title,
+.shape-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.shape-item:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.shape-item:nth-child(2) {
+  transition-delay: 0.25s;
+}
+.shape-item:nth-child(3) {
+  transition-delay: 0.4s;
+}
+.shape-item:nth-child(4) {
+  transition-delay: 0.55s;
+}
+.shape-item:nth-child(5) {
+  transition-delay: 0.7s;
+}
+
+.nail-shapes.seen .shapes-title,
+.nail-shapes.seen .shape-item {
+  opacity: 1;
+  transform: none;
+}
